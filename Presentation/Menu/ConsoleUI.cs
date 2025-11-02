@@ -1,4 +1,5 @@
-﻿using MiniStoreWorkshopAntiPatterns.Infrastructure.Notifications;
+﻿using MiniStoreWorkshopAntiPatterns.Application.Services;
+using MiniStoreWorkshopAntiPatterns.Infrastructure.Notifications;
 using MiniStoreWorkshopAntiPatterns.Infrastructure.Persistence;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,6 @@ namespace MiniStoreWorkshopAntiPatterns.Presentation.Menu
             var repo = new FileRepo();
             var notifier = new ConsoleNotifier();
             var orderService = new OrderService(repo, notifier);
-
             orderService.Seed();
 
             while (true)
